@@ -40,10 +40,9 @@ junit.xml
 dist
 dist-electron
 release
-docs
 
-# TypeDoc
-docs/
+# Scientific report and diagram workspace (kept out of the repository)
+report-diagrams/
 
 # GitLab CI Reports
 gl-code-quality-report.json
