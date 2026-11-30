@@ -54,7 +54,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
   }, [selectedModel, selectedExpressID, components]);
 
   const loadProperties = useCallback(async () => {
-    if (!selectedModel || selectedExpressID === null || !components) return;
+    if (!selectedModel || selectedExpressID === null || !components) {return;}
 
     try {
       const modelData = (selectedModel as any);
@@ -82,8 +82,14 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
       const propertyList: PropertyData[] = [];
 
       for (const [key, value] of Object.entries(entity)) {
-        if (key.startsWith('_') || value === null || value === undefined) continue;
-        if (typeof value === 'object' && !value.hasOwnProperty('value') && typeof value !== 'string') continue;
+        if (key.startsWith('_') || value === null || value === undefined) {continue;}
+        if (
+          typeof value === 'object' &&
+          !Object.prototype.hasOwnProperty.call(value, 'value') &&
+          typeof value !== 'string'
+        ) {
+          continue;
+        }
 
         const isEditable = ['Name', 'Description', 'ObjectType', 'Tag', 'LongName', 'OverallHeight', 'OverallWidth'].includes(key);
 
@@ -110,7 +116,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
   };
 
   const handleSaveChanges = async () => {
-    if (!propertyEditingService || !selectedModel || selectedExpressID === null) return;
+    if (!propertyEditingService || !selectedModel || selectedExpressID === null) {return;}
     if (editedProperties.size === 0) {
       setStatusMessage({ variant: 'warning', text: 'No changes to save' });
       return;
@@ -139,7 +145,7 @@ export const PropertyEditor: React.FC<PropertyEditorProps> = ({
   };
 
   const handleCreateProperty = async () => {
-    if (!propertyEditingService || !selectedModel) return;
+    if (!propertyEditingService || !selectedModel) {return;}
     if (!newProperty.name || !newProperty.value) {
       setStatusMessage({ variant: 'warning', text: 'Please provide both name and value for the new property' });
       return;

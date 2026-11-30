@@ -103,7 +103,7 @@ const collectFragmentKeys = (fragmentIdMap: unknown): Set<string> => {
   const keys = new Set<string>();
 
   const addValue = (modelId: string, value: unknown) => {
-    if (value == null) {
+    if (value === null || value === undefined) {
       return;
     }
 
@@ -264,7 +264,7 @@ const getRowFragmentMap = (components: OBC.Components, rowData: RelationsTreeRow
   const modelId = rowData.modelID;
   const expressId = rowData.expressID;
 
-  if (modelId == null || typeof expressId !== 'number') {
+  if (modelId === null || modelId === undefined || typeof expressId !== 'number') {
     return null;
   }
 
@@ -470,7 +470,7 @@ const createEntityCell = (value: unknown, rowData: RelationsTreeRowData) => {
     controls.append(eyeButton);
   }
 
-  if (expressId != null) {
+  if (expressId !== null && expressId !== undefined) {
     const idBadge = document.createElement('span');
     idBadge.textContent = `#${expressId}`;
     idBadge.title = `ExpressID ${expressId}`;

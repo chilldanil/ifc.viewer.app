@@ -9,7 +9,7 @@ const collectFragmentKeys = (fragmentIdMap: unknown): Set<string> => {
   const keys = new Set<string>();
 
   const addValue = (modelId: string, value: unknown) => {
-    if (value == null) {
+    if (value === null || value === undefined) {
       return;
     }
 

@@ -89,7 +89,7 @@ export const Panel: React.FC<PanelProps> = ({
 
   // Size state
   const getDefaultSize = () => {
-    if (defaultSize) return defaultSize;
+    if (defaultSize) {return defaultSize;}
     return position === 'bottom' ? 200 : 280;
   };
 
@@ -150,7 +150,7 @@ export const Panel: React.FC<PanelProps> = ({
 
   const handleResizerPointerDown = useCallback(
     (event: React.PointerEvent) => {
-      if (!resizable || isCollapsed) return;
+      if (!resizable || isCollapsed) {return;}
 
       event.preventDefault();
       event.stopPropagation();

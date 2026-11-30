@@ -347,6 +347,7 @@ export class PropertyEditingService {
     model: OBF.FragmentsGroup,
     expressID: number,
     attributeName: string,
+    // eslint-disable-next-line @typescript-eslint/ban-types
     callback: (value: String | Number | Boolean) => void
   ): Promise<void> {
     try {

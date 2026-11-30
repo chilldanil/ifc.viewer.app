@@ -352,12 +352,12 @@ export const PostproductionToolbarMenu: React.FC = () => {
       setEdges((prev) => ({ ...prev, ...preset.edges }));
       const nextEdges = { ...edges, ...preset.edges };
       applyCustomEffects((effects) => {
-        if (typeof nextEdges.opacity === 'number') effects.opacity = nextEdges.opacity;
-        if (typeof nextEdges.tolerance === 'number') effects.tolerance = nextEdges.tolerance;
+        if (typeof nextEdges.opacity === 'number') {effects.opacity = nextEdges.opacity;}
+        if (typeof nextEdges.tolerance === 'number') {effects.tolerance = nextEdges.tolerance;}
         const lineHex = parseInt(nextEdges.color.replace('#', ''), 16);
-        if (!Number.isNaN(lineHex)) effects.lineColor = lineHex;
+        if (!Number.isNaN(lineHex)) {effects.lineColor = lineHex;}
         const uniform = (effects.fsQuad?.material as any)?.uniforms?.width;
-        if (uniform) uniform.value = clamp(Math.round(nextEdges.width), 1, 6);
+        if (uniform) {uniform.value = clamp(Math.round(nextEdges.width), 1, 6);}
       });
     }
 
@@ -365,10 +365,10 @@ export const PostproductionToolbarMenu: React.FC = () => {
       setGloss((prev) => ({ ...prev, ...preset.gloss }));
       const nextGloss = { ...gloss, ...preset.gloss };
       applyCustomEffects((effects) => {
-        if (typeof nextGloss.enabled === 'boolean') effects.glossEnabled = nextGloss.enabled;
-        if (typeof nextGloss.exponent === 'number') effects.glossExponent = nextGloss.exponent;
-        if (typeof nextGloss.min === 'number') effects.minGloss = nextGloss.min;
-        if (typeof nextGloss.max === 'number') effects.maxGloss = nextGloss.max;
+        if (typeof nextGloss.enabled === 'boolean') {effects.glossEnabled = nextGloss.enabled;}
+        if (typeof nextGloss.exponent === 'number') {effects.glossExponent = nextGloss.exponent;}
+        if (typeof nextGloss.min === 'number') {effects.minGloss = nextGloss.min;}
+        if (typeof nextGloss.max === 'number') {effects.maxGloss = nextGloss.max;}
       });
     }
 
@@ -376,9 +376,9 @@ export const PostproductionToolbarMenu: React.FC = () => {
       setAo((prev) => ({ ...prev, ...preset.ao }));
       const nextAo = { ...ao, ...preset.ao };
       applyAoConfig((config) => {
-        if (typeof nextAo.intensity === 'number') config.intensity = nextAo.intensity;
-        if (typeof nextAo.radius === 'number') config.aoRadius = nextAo.radius;
-        if (typeof nextAo.samples === 'number') config.aoSamples = nextAo.samples;
+        if (typeof nextAo.intensity === 'number') {config.intensity = nextAo.intensity;}
+        if (typeof nextAo.radius === 'number') {config.aoRadius = nextAo.radius;}
+        if (typeof nextAo.samples === 'number') {config.aoSamples = nextAo.samples;}
       });
     }
 
@@ -601,7 +601,7 @@ export const PostproductionToolbarMenu: React.FC = () => {
                 setEdges((prev) => ({ ...prev, width: next }));
                 applyCustomEffects((effects) => {
                   const uniform = (effects.fsQuad?.material as any)?.uniforms?.width;
-                  if (uniform) uniform.value = clamp(Math.round(next), 1, 6);
+                  if (uniform) {uniform.value = clamp(Math.round(next), 1, 6);}
                 });
               }}
               formatValue={(v) => `${Math.round(v)}`}

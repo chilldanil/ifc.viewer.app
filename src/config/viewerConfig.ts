@@ -379,7 +379,7 @@ export function getConfigTokens(config: ViewerConfig): DesignTokens {
   const baseTokens = config.theme.preset === 'light' ? defaultLightTokens : defaultDarkTokens;
 
   // Merge with user-provided tokens
-  let tokens = mergeTokens(baseTokens, config.theme.tokens);
+  const tokens = mergeTokens(baseTokens, config.theme.tokens);
 
   // Apply config-specific overrides
   if (config.controls.viewCube?.colors) {

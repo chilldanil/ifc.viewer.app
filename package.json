@@ -18,12 +18,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/go36dic/deployable-ifc-viewer.git"
+    "url": "https://github.com/chilldanil/ifc.viewer.app.git"
   },
   "bugs": {
-    "url": "https://github.com/go36dic/deployable-ifc-viewer/issues"
+    "url": "https://github.com/chilldanil/ifc.viewer.app/issues"
   },
-  "homepage": "https://github.com/go36dic/deployable-ifc-viewer#readme",
+  "homepage": "https://github.com/chilldanil/ifc.viewer.app#readme",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.build.json && vite build",

@@ -28,7 +28,7 @@ export async function openFileDialog(): Promise<File | null> {
   if (electronAPI) {
     try {
       const filePath = await electronAPI.openFileDialog();
-      if (!filePath) return null;
+      if (!filePath) {return null;}
 
       // Read the file using Electron's file system access
       const arrayBuffer = await electronAPI.readFile(filePath);
@@ -70,7 +70,7 @@ export async function saveFileDialog(
   if (electronAPI) {
     try {
       const filePath = await electronAPI.saveFileDialog(defaultPath);
-      if (!filePath) return false;
+      if (!filePath) {return false;}
 
       const arrayBuffer = typeof data === 'string'
         ? new TextEncoder().encode(data).buffer

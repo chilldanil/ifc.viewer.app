@@ -17,7 +17,7 @@ export function useElectronFileOpen(
     }
 
     const electronAPI = getElectronAPI();
-    if (!electronAPI) return;
+    if (!electronAPI) {return;}
 
     console.log('Setting up Electron file open listener');
 

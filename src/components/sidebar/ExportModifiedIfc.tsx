@@ -14,14 +14,14 @@ export const ExportModifiedIfc: React.FC = () => {
   } | null>(null);
 
   const getLoadedModels = (): Array<{ id: string; name: string }> => {
-    if (!components) return [];
+    if (!components) {return [];}
 
     try {
       const fragmentsManager = components.get(OBC.FragmentsManager);
       const models: Array<{ id: string; name: string }> = [];
 
       fragmentsManager.groups.forEach((group) => {
-        if (!group) return;
+        if (!group) {return;}
 
         const metadataName =
           typeof (group as any)?.ifcMetadata?.name === 'string'

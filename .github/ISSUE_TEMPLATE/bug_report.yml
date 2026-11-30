@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a bug in IFC loading, 3D rendering, clash detection, editing, or Electron packaging.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Loading an IFC4 model caused...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Deployment mode
+      options:
+        - Web application (Vite)
+        - Embeddable npm library
+        - Electron desktop app (macOS / Windows)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true

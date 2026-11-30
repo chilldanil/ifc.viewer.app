@@ -32,7 +32,7 @@ export const CategoryHiderModal: React.FC<CategoryHiderModalProps> = ({ isOpen, 
   }, [components]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {return;}
 
     refreshCategories();
     const off = eventBus.on('modelLoaded', () => refreshCategories());
@@ -40,7 +40,7 @@ export const CategoryHiderModal: React.FC<CategoryHiderModalProps> = ({ isOpen, 
   }, [isOpen, eventBus, refreshCategories]);
 
   const run = async (action: 'isolate' | 'hide' | 'reset') => {
-    if (!components) return;
+    if (!components) {return;}
 
     const hider = components.get(OBC.Hider);
     setLoading(true);
@@ -53,7 +53,7 @@ export const CategoryHiderModal: React.FC<CategoryHiderModalProps> = ({ isOpen, 
       }
 
       const cats = Array.from(selected);
-      if (!cats.length) return;
+      if (!cats.length) {return;}
 
       const classifier = components.get(OBC.Classifier);
       const map = classifier.find({ entities: cats });

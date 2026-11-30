@@ -108,7 +108,7 @@ export const useElementSelection = (
 
     return () => {
       clearTimeout(timeout);
-      if (cleanupFn) cleanupFn();
+      if (cleanupFn) {cleanupFn();}
     };
   }, [components, world]);
 
